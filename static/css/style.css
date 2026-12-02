@@ -595,6 +595,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 }
 
 /* ---------- responsive ---------- */
+@media screen and (min-width: 981px) and (hover: hover) and (pointer: fine) {
+  html { scroll-padding-top: 90px; }
+  body > nav, body > main, body > footer { zoom: 1.25; }
+}
 @media (max-width: 980px) {
   .qa-card { font-size: 13px; max-width: 80%; }
   .qa-card.a { max-width: 70%; }
