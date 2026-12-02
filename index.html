@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quartet4D · Seeing Motion from the Right Perspective</title>
+  <meta name="description" content="Quartet4D improves MLLMs' 4D understanding by expressing 3D trajectories from the perspective each question requires: question-aligned relative trajectories.">
+  <meta property="og:title" content="Quartet4D: Seeing Motion from the Right Perspective">
+  <meta property="og:description" content="Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding.">
+  <meta property="og:image" content="static/img/video_poster.jpg">
+  <meta name="theme-color" content="#fbfafd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cpath%20d=%22M5%2025%20L15%206%20L28%209Z%22%20fill=%22%23d6c9fb%22%20fill-opacity=%22.75%22/%3E%3Cpath%20d=%22M5%2025%20L28%209%20L27%2023Z%22%20fill=%22%23b9a6f6%22%20fill-opacity=%22.8%22/%3E%3Cpath%20d=%22M5%2025%20L27%2023%20L14%2019Z%22%20fill=%22%239b84ec%22%20fill-opacity=%22.75%22/%3E%3Cpath%20d=%22M5%2025%20L14%2019%20L15%206Z%22%20fill=%22%23c7b7f8%22%20fill-opacity=%22.7%22/%3E%3Cpath%20d=%22M15%206%20L28%209%20L27%2023%20L14%2019Z%22%20fill=%22%23ece5fe%22%20fill-opacity=%22.55%22%20stroke=%22%236a52c8%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M5%2025%20L15%206%20M5%2025%20L28%209%20M5%2025%20L27%2023%20M5%2025%20L14%2019%22%20stroke=%22%237a60d6%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%225%22%20cy=%2225%22%20r=%222.6%22%20fill=%22%235f48b8%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 L15 6 L28 9Z" fill="#d6c9fb" fill-opacity=".75"/><path d="M5 25 L28 9 L27 23Z" fill="#b9a6f6" fill-opacity=".8"/><path d="M5 25 L27 23 L14 19Z" fill="#9b84ec" fill-opacity=".75"/><path d="M5 25 L14 19 L15 6Z" fill="#c7b7f8" fill-opacity=".7"/><path d="M15 6 L28 9 L27 23 L14 19Z" fill="#ece5fe" fill-opacity=".55" stroke="#6a52c8" stroke-width="2" stroke-linejoin="round"/><path d="M5 25 L15 6 M5 25 L28 9 M5 25 L27 23 M5 25 L14 19" stroke="#7a60d6" stroke-width="1.7" stroke-linecap="round"/><circle cx="5" cy="25" r="2.6" fill="#5f48b8"/></svg>
+      <span>Quartet<em>4D</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#examples">Qualitative</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="logo">Quartet<span>4D</span></h1>
+      <p class="title">Seeing Motion from the<br><span class="hl">Right Perspective</span></p>
+      <p class="subtitle">Improving MLLMs with <b>Question-Aligned Relative Trajectories</b> for 4D Understanding</p>
+
+      <!-- TODO: replace with the final author list & affiliations for the arXiv release -->
+      <div class="authors">
+        <div class="au-list"><span class="au"><a href="https://wooj0216.github.io/">Woojeong Jin</a><sup>1*</sup></span><span class="au"><a href="https://scholar.google.com/citations?user=RJZ6W24AAAAJ&hl=ko&authuser=1&oi=ao">Ho-Deok Jang</a><sup>2</sup></span><span class="au"><a href="https://scholar.google.com/citations?user=cfl4xNMAAAAJ&hl=ko">Inwoong Lee</a><sup>2</sup></span><span class="au"><a href="https://taeoh-kim.github.io/index.html">Taeoh Kim</a><sup>2</sup></span><span class="au"><a href="https://scholar.google.com/citations?user=oEKX8h0AAAAJ&hl=ko">Dongyoon Wee</a><sup>2</sup></span><span class="au"><a href="https://scholar.google.com/citations?user=42dUnrgAAAAJ&hl=ko">Minho Shim</a><sup>2†</sup></span><span class="au"><a href="https://cvlab.kaist.ac.kr/">Seungryong Kim</a><sup>1†</sup></span></div>
+        <div class="affil"><span><sup>1</sup>KAIST AI</span><span><sup>2</sup>NAVER Cloud</span></div>
+        <div class="au-note"><sup>*</sup>Work done during an internship at NAVER Cloud &nbsp;·&nbsp; <sup>†</sup>Co-corresponding authors</div>
+      </div>
+
+      <div class="btns">
+        <a class="btn primary" href="#" aria-label="Paper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          Paper
+        </a>
+        <button class="btn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          Code
+        </button>
+        <button class="btn weights" type="button" disabled>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <defs><radialGradient id="hf-face" cx=".36" cy=".25" r=".8"><stop stop-color="#fff1a3"/><stop offset=".68" stop-color="#ffd15e"/><stop offset="1" stop-color="#f5ac42"/></radialGradient></defs>
+            <circle cx="16" cy="14" r="11.8" fill="url(#hf-face)"/>
+            <path d="M10.7 12.8q1.2-2.4 2.6 0m5.4 0q1.2-2.4 2.6 0" fill="none" stroke="#634430" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12.5 15.8q3.5 2.3 7 0-.7 5.6-4.5 4-1.7-.8-2.5-4" fill="#734c3b"/>
+            <g fill="#f59371"><ellipse cx="8.9" cy="15.5" rx="2" ry="1.2"/><ellipse cx="23.1" cy="15.5" rx="2" ry="1.2"/></g>
+            <path id="hf-hand" d="M13.8 27.8c-4.5.9-10-1.8-11.4-5.2-.8-1.9.3-2.8 1.7-1.6l1.6 1.4-2.3-4.2c-.8-1.6.7-2.4 1.7-1.1l2.6 3.4-1.5-4c-.6-1.7 1-2.2 1.8-.6l2.4 4.4-.2-2c-.2-1.6 1.5-1.8 2-.2l1.5 3.7c1.3 3.2 2.1 4.9.1 6z" fill="#ffdb76" stroke="#e7ab4c" stroke-width=".8" stroke-linejoin="round"/>
+            <use href="#hf-hand" transform="translate(32 0) scale(-1 1)"/>
+          </svg>
+          Weights
+        </button>
+        <!-- <a class="btn" href="#overview">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          Video
+        </a> -->
+        <a class="btn" href="#citation">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 19.2c-.9-1-1.4-2.1-1.4-3.9 0-3.1 2.2-5.9 5.4-7.3l.8 1.2c-3 1.6-3.6 3.7-3.8 5 .5-.3 1.1-.4 1.7-.3 1.6.2 2.9 1.5 2.9 3.2a3.2 3.2 0 0 1-3.2 3.2c-1 0-2-.5-2.4-1.1zm10 0c-.9-1-1.4-2.1-1.4-3.9 0-3.1 2.2-5.9 5.4-7.3l.8 1.2c-3 1.6-3.6 3.7-3.8 5 .5-.3 1.1-.4 1.7-.3 1.6.2 2.9 1.5 2.9 3.2a3.2 3.2 0 0 1-3.2 3.2c-1 0-2-.5-2.4-1.1z"/></svg>
+          BibTeX
+        </a>
+      </div>
+    </div>
+
+    <figure class="stage" id="hero-stage" style="margin:0">
+      <div class="stage-mask" id="hero-gl"></div>
+      <canvas id="hero-ov" style="position:absolute;inset:0;pointer-events:none"></canvas>
+      <div class="qa-card q" id="hero-q"><span class="qa-tag">Q</span><span>How does the <span class="t">observer’s position</span> change relative to <span class="r">the character</span>?</span></div>
+      <div class="qa-card a" id="hero-a"><span class="qa-tag">A</span><span>“From character’s <b>front</b> to <b>left</b>”</span><canvas id="hero-rel"></canvas></div>
+      <div class="stage-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>drag to orbit</div>
+      <figcaption class="stage-legend">
+        <span class="lg"><i style="background:#a8cde1"></i>Character · Reference</span>
+        <span class="lg"><i style="background:#f0956a"></i>Observer · Target</span>
+        <!-- <span class="lg"><i style="width:14px;height:0;border-top:2px solid #f0956a;border-radius:0"></i><span>p<sub>t</sub> − o<sub>t</sub></span></span> -->
+      </figcaption>
+    </figure>
+  </div>
+  <!-- <a class="scroll-cue" href="#overview" aria-label="Scroll to overview"><span></span></a> -->
+</header>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview" style="padding-top:40px">
+  <div class="wrap">
+    <div class="tldr reveal">
+      <span class="tag">TL;DR</span>
+      <p class="tl-lead">Read motion from the <em>perspective of the question.</em></p>
+      <p class="tl-body">Quartet4D identifies <span class="t">whose motion to track</span> and <span class="r">which origin and orientation to use</span>.<br>It expresses the target’s 3D path in that coordinate, then uses the relative trajectory, video, and question to predict the answer.</p>
+    </div>
+
+    <div class="video-card reveal">
+      <video id="main-video" controls playsinline preload="metadata" poster="static/img/video_poster.jpg">
+        <source src="static/video/quartet4d_overview.mp4" type="video/mp4">
+      </video>
+    </div>
+
+
+    <div class="dark-band dark-card reveal">
+      <div class="dc-head">
+        <div><div class="eyebrow">Overall Performance</div><h3>Seeing Motion from the <em>Right Perspective</em></h3></div>
+        <div class="seg dk-seg" id="dk-seg" role="group" aria-label="Backbone"><button type="button" data-b="4B" aria-pressed="false">Qwen3.5-4B</button><button type="button" data-b="9B" aria-pressed="true">Qwen3.5-9B</button></div>
+      </div>
+      <div class="dk-grid">
+      <div class="dk-bars reveal">
+        <h3>Accuracy by Benchmark</h3>
+        <div class="dk-key" id="dk-key"></div>
+        <div id="dk-bars"></div>
+      </div>
+      <figure class="dk-radar reveal">
+        <div class="dk-radar-head"><h3>Overall Performance</h3><span>Accuracy (%)</span></div>
+        <div class="radar-legend" id="radar-legend" role="group" aria-label="Show or hide a model"></div>
+        <div id="radar"></div>
+        <figcaption class="radar-readout" id="radar-readout"></figcaption>
+      </figure>
+      </div>
+    </div>
+
+    <details class="more abs reveal">
+      <summary>Abstract</summary>
+      <div class="abs-body"><p>Understanding motion and evolving spatial relationships in 3D remains challenging for multimodal large language models (MLLMs). 3D trajectories provide explicit motion evidence for such 4D understanding, but from whose motion and which perspective should MLLMs see? Our controlled study shows that providing world coordinate trajectories yields only limited gains in 4D question answering (QA). Expressing the same motion from the perspective aligned with the question, however, substantially improves the performance. This finding motivates <b>Quartet4D</b>, a framework that constructs and learns to use <b>question-aligned relative trajectories</b> for 4D QA. Its grounding module identifies the target and required perspective for trajectory construction, while Trajectory-QA MLLM uses the resulting motion evidence to answer questions. Experiments on DSI-Bench and VLM4D demonstrate consistent improvements over geometry-enhanced models. These gains show that expressing motion directly from the question's perspective helps MLLMs learn to digest 3D trajectory evidence more effectively for 4D QA.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PUNCH LINE ================= -->
+<section class="punch">
+  <div class="wrap">
+    <p class="punch-line reveal"><span class="ln">A 3D trajectory can describe motion to the <span class="w1">left or right</span>.</span> <span class="ln">Its interpretation depends on <span class="w2">the reference coordinate specified by the question</span>.</span></p>
+  </div>
+</section>
+
+<!-- ================= MOTIVATION ================= -->
+<section id="motivation" class="motiv-band">
+  <div class="wrap">
+    <div class="mv-hero">
+      <div class="mv-copy reveal">
+        <div class="eyebrow"><span class="num">01</span> Motivation</div>
+        <h2 class="mv-big">Whose<br><em>right</em> is it?</h2>
+        <p>Two people face each other across a road. The same car moves <b>right</b> for one and <b>left</b> for the other.</p>
+      </div>
+      <div class="card motiv-scene reveal">
+        <div class="motiv-top">
+          <span class="mv-lab">Reference Coordinate</span>
+          <div class="seg" id="motiv-seg" role="group" aria-label="Choose observer">
+            <button type="button" data-p="A" aria-pressed="true">Person A</button>
+            <button type="button" data-p="B" aria-pressed="false">Person B</button>
+          </div>
+        </div>
+        <div class="motiv-svg" id="motiv-svg"></div>
+        <div class="motiv-foot"><span>From person <b id="motiv-who">A</b>’s perspective</span><span class="big-ans a" id="motiv-ans">Moving right</span></div>
+      </div>
+    </div>
+
+    <div class="card tennis reveal" id="tennis">
+      <div class="tn-head">
+        <div><h3>Which way is the player moving?</h3></div>
+        <div class="seg" id="tn-seg" role="group" aria-label="Reference coordinate">
+          <button type="button" data-f="cam" aria-pressed="false">Camera’s Starting Coordinate</button>
+          <button type="button" data-f="player" aria-pressed="true">Player’s Starting Coordinate</button>
+        </div>
+      </div>
+      <div class="tn-body">
+        <div class="tn-video"><video id="tn-video" src="static/video/tennis_raw.mp4" poster="static/img/tennis_raw_poster.jpg" muted loop playsinline preload="auto"></video><span class="fr" id="tn-fr">frame 1 / 75</span></div>
+        <div class="tn-plot world"><canvas id="tn-world"></canvas><span class="cap">World Coordinate</span></div>
+        <div class="tn-plot rel"><canvas id="tn-plot"></canvas><span class="cap">Question-aligned Coordinate</span></div>
+      </div>
+      <div class="tn-foot"><span class="tn-pair"><span class="tn-coord" id="tn-q">Player’s Starting Coordinate</span><span class="tn-ans" id="tn-ans">Backwards.</span></span></div>
+    </div>
+
+    <div class="mv-study dark-band dark-card">
+      <div class="mv-study-head reveal">
+        <div>
+          <div class="eyebrow">Controlled Study · BEDLAM2-Val</div>
+          <h2 class="mv-mid">How should MLLMs see a 3D trajectory?</h2>
+          <p>All four models see the same video and question.<br>For the same GT trajectory, 4D QA accuracy reaches 77.9% when the reference information is simply given and 87.1% when the trajectory is expressed in question’s coordinate system.</p>
+        </div>
+        <div class="mv-nums">
+          <div><span>World Trajectory + Origin + R</span><b>77.9<small>%</small></b></div>
+          <div class="best"><span>Question-aligned Trajectory</span><b>87.1<small>%</small></b></div>
+          <em>+9.2 percentage points</em>
+        </div>
+      </div>
+      <div class="variant-row" id="variant-list"></div>
+      <div class="card mv-chart reveal">
+        <div>
+          <div class="chart-title">Learning Curves</div>
+          <div class="chart-sub">MCQ Accuracy (%) on BEDLAM2-Val</div>
+          <div id="study-chart" style="margin-top:8px"></div>
+        </div>
+        <div class="mv-table" id="study-table"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">02</span> Method</div>
+    <h2 class="sec reveal">Overall Pipeline</h2>
+    <div class="steps-coarse reveal"><div><b>①</b><span><b>Perspective Grounding</b><br>Ground <i>whose</i> motion and <i>whose</i> perspective the question asks for.</span></div><div><b>②</b><span><b>Relative Trajectory Construction</b><br>Rewrite the target’s 3D trajectory in that question-aligned coordinate.</span></div><div><b>③</b><span><b>Trajectory-guided QA</b><br>Answer the question using the video and relative trajectory tokens.</span></div></div>
+
+    <div class="card pipeline-card reveal" id="pipe-card">
+      <div class="stage-tabs" role="tablist">
+        <button class="stage-tab" role="tab" data-s="all" aria-selected="true"><span class="n">00</span><span class="t">Full Pipeline</span><span class="bar"></span></button>
+        <button class="stage-tab" role="tab" data-s="a" aria-selected="false"><span class="n">01</span><span class="t">Perspective Grounding</span><span class="bar"></span></button>
+        <button class="stage-tab" role="tab" data-s="b" aria-selected="false"><span class="n">02</span><span class="t">Relative Trajectory Construction</span><span class="bar"></span></button>
+        <button class="stage-tab" role="tab" data-s="c" aria-selected="false"><span class="n">03</span><span class="t">Trajectory-guided QA</span><span class="bar"></span></button>
+      </div>
+      <div class="pipe-svg-wrap">
+        <svg class="pipe" id="pipe" data-focus="all" font-family="Google Sans, Inter, sans-serif"></svg>
+      </div>
+    </div>
+
+
+    <!-- structured output + explorer -->
+    <div class="gd-wrap">
+      <div class="gd-head reveal">
+        <div class="eyebrow">Interactive</div>
+        <h3 style="margin-top:12px;font-size:26px">Question → Grounding → Relative Trajectory → Answer</h3>
+        <p class="small" style="font-size:15px;margin:8px 0 0">One scene, four questions. Each question picks a different <b style="color:#d9774a">target</b> and <b style="color:#46677d">reference frustum</b>, and the answer can be read straight off the trajectory.</p>
+      </div>
+      <div class="card gd reveal" id="gd">
+        <div class="gd-tabs" id="gd-tabs"></div>
+        <div class="gd-grid">
+          <div class="gd-col">
+            <div class="gd-h"><span>1</span>World Coordinate <small>scene, top-down</small></div>
+            <div class="gd-canvas"><canvas id="gd-world"></canvas></div>
+            <div class="gd-legend"><span class="lg"><i style="background:#f0956a"></i>Target</span><span class="lg"><i style="background:#a8cde1"></i>Reference</span></div>
+          </div>
+          <div class="gd-arrow" aria-hidden="true"></div>
+          <div class="gd-col gd-mid">
+            <div class="gd-h"><span>2</span>Grounding <small>structured output</small></div>
+            <div class="gd-fields" id="gd-fields"></div>
+          </div>
+          <div class="gd-arrow" aria-hidden="true"></div>
+          <div class="gd-col">
+            <div class="gd-h"><span>3</span>Question-aligned Coordinate</div>
+            <div class="gd-canvas"><canvas id="gd-rel"></canvas></div>
+            <div class="gd-answer"><span class="lab">Answer</span><b id="gd-ans"></b><span class="why" id="gd-why"></span></div>
+          </div>
+        </div>
+        <div class="timeline">
+          <button class="round" id="gd-play" aria-label="Play / pause"></button>
+          <input type="range" id="gd-t" min="0" max="1000" value="0" aria-label="Time">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="tint results-more">
+  <div class="wrap">
+    <div class="res-head reveal">
+      <div>
+        <div class="eyebrow"><span class="num">03</span> Results</div>
+        <h2 class="sec" style="margin-top:14px">Benchmark Accuracy</h2>
+        <p class="small" style="font-size:15px;margin:8px 0 0">On DSI-Bench, Quartet4D with Qwen3.5-9B reaches <b>63.3%</b> sample-wise and <b>51.9%</b> group-wise accuracy.<br>The reported GPT-5.6-Sol scores are 58.8% and 42.2%.</p>
+      </div>
+    </div>
+    <div class="rc-key reveal"><span class="lg"><i style="background:#c3cee0"></i>Base Model</span><span class="lg"><i style="background:#d3cfdf"></i>4D-Specialized</span><span class="lg"><i style="background:linear-gradient(90deg,#cdbdf9,#9b84ec)"></i>Quartet4D</span><span class="lg"><i style="background:#e7dff5"></i>Proprietary</span></div>
+    <div class="rc-grid" id="board-grid"></div>
+
+    <details class="more reveal">
+      <summary>Detailed scores by task</summary>
+      <div class="tbl-wrap" id="full-table"></div>
+    </details>
+
+    <div style="margin-top:72px" class="reveal">
+      <div class="res-head">
+        <div>
+          <div class="eyebrow">Quartet4D-Val</div>
+          <h3 style="margin-top:12px;font-size:26px">Best in all seven motion categories.</h3>
+          <p class="small" style="font-size:15px;margin:8px 0 0">Quartet4D-Val · 1,750 questions · 250 per category · synthetic + real</p>
+        </div>
+        <div class="seg" id="val-seg" role="group" aria-label="Backbone">
+          <button type="button" data-b="4B" aria-pressed="false">Qwen3.5-4B</button>
+          <button type="button" data-b="9B" aria-pressed="true">Qwen3.5-9B</button>
+        </div>
+      </div>
+    </div>
+    <div class="val-grid" id="val-grid"></div>
+  </div>
+</section>
+
+<!-- ================= ANALYSIS ================= -->
+<section id="analysis">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">04</span> Analysis</div>
+    <h2 class="sec reveal">What drives the gain?</h2>
+    <p class="lede reveal">Expressing motion in the question’s frame of reference improves accuracy across all three model sizes. The largest gain comes when the answer depends on whose viewpoint the model takes.</p>
+
+    <div class="an-grid">
+      <article class="card reveal">
+        <h3 class="chart-title" id="an-input">Which trajectory helps across model sizes?</h3>
+        <p class="chart-sub">DSI-Bench sample-wise accuracy (%) · Qwen3.5</p>
+        <table class="an-scores" aria-labelledby="an-input">
+          <thead><tr><th scope="col">Trajectory input</th><th scope="col">2B</th><th scope="col">4B</th><th scope="col">9B</th></tr></thead>
+          <tbody id="abl-rows"></tbody>
+        </table>
+      </article>
+      <article class="card reveal">
+        <h3 class="chart-title">Which questions benefit most?</h3>
+        <p class="chart-sub">DSI-Bench sample-wise accuracy (%) · Qwen3.5-9B</p>
+        <div class="legend-row" id="nec-leg"></div>
+        <div class="gbars" id="nec-bars"></div>
+        <div class="gbar-x" id="nec-x"></div>
+        <div class="necessity-axis" aria-label="Relative trajectory necessity increases from left to right"><span>Relative Trajectory Necessity</span></div>
+        <!-- <p class="an-finding"><strong>23.6 points</strong> separate relative and world trajectories when the question specifies a viewpoint.</p> -->
+      </article>
+      <article class="card reveal">
+        <h3 class="chart-title" id="an-quality">How much does input quality matter?</h3>
+        <p class="chart-sub">BEDLAM2-Val accuracy (%)</p>
+        <table class="matrix" aria-labelledby="an-quality">
+          <thead><tr><th scope="col">Grounding</th><th scope="col">Predicted Trajectory</th><th scope="col">GT Trajectory</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </article>
+      <article class="card reveal">
+        <h3 class="chart-title">How should the model read motion?</h3>
+        <p class="chart-sub">DSI-Bench sample-wise accuracy (%)</p>
+        <div id="formul"></div>
+        <p class="an-finding">Both encodings use the same relative 3D positions.<br>Learned tokens score <strong>5.0 points</strong> higher than a rule-based text summary.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXAMPLES ================= -->
+<section id="examples" class="tint">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">05</span> Examples</div>
+    <h2 class="sec reveal">Qualitative Results</h2>
+
+    <div class="qual-tabs reveal" id="qual-tabs"></div>
+    <div class="card qual-card reveal" id="qual-card">
+      <div>
+        <div class="qual-media">
+          <video id="qual-video" muted playsinline loop autoplay preload="auto"></video>
+          <span class="fr" id="qual-fr">frame 0</span><div class="qual-ori" id="qual-ori-box"><span>Predicted <i>R</i></span><canvas id="qual-ori"></canvas></div>
+        </div>
+        <div class="ground-grid" id="qual-fields"></div>
+      </div>
+      <div>
+        <div class="qual-q" id="qual-q"></div>
+        <div class="verdict" id="qual-choices"></div>
+        <div class="traj-box"><span class="cap">Question-aligned Relative Trajectory</span><canvas id="qual-traj"></canvas></div>
+      </div>
+    </div>
+
+    <div style="margin-top:72px" class="reveal">
+      <div class="eyebrow">Spatiotemporal Transformations</div>
+      <h3 style="margin-top:12px;font-size:24px">Flip it, reverse it: the trajectory follows.</h3>
+    </div>
+    <div class="flip-grid" id="flip-grid"></div>
+  </div>
+</section>
+
+<!-- ================= CITATION ================= -->
+<section id="citation">
+  <div class="wrap-narrow">
+    <div class="eyebrow">Citation</div>
+    <h2 class="sec" style="font-size:32px">BibTeX</h2>
+    <div class="bib">
+      <pre id="bibtex">TBD</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Quartet<b style="color:var(--violet);font-weight:700">4D</b>: Seeing Motion from the Right Perspective</span>
+    <span>Page template released under CC BY-SA 4.0.</span>
+  </div>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="static/data/geo.js"></script>
+<script src="static/data/forest.js" defer></script>
+<script src="static/js/plane.js" defer></script>
+<script src="static/js/main.js" defer></script>
+<script src="static/data/pipeline-car.js" defer></script>
+<script src="static/js/figures.js" defer></script>
+</body>
+</html>
