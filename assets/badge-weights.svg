@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="32" viewBox="0 0 99 32">
+  <title>Weights</title>
+  <rect x=".5" y=".5" width="98" height="31" rx="15.5" fill="#fbf4e7" stroke="#decaab"/>
+  <svg x="6" y="4" width="24" height="24" viewBox="0 0 32 32">
+    <defs><radialGradient id="hf-face" cx=".36" cy=".25" r=".8"><stop stop-color="#fff1a3"/><stop offset=".68" stop-color="#ffd15e"/><stop offset="1" stop-color="#f5ac42"/></radialGradient></defs>
+            <circle cx="16" cy="14" r="11.8" fill="url(#hf-face)"/>
+            <path d="M10.7 12.8q1.2-2.4 2.6 0m5.4 0q1.2-2.4 2.6 0" fill="none" stroke="#634430" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12.5 15.8q3.5 2.3 7 0-.7 5.6-4.5 4-1.7-.8-2.5-4" fill="#734c3b"/>
+            <g fill="#f59371"><ellipse cx="8.9" cy="15.5" rx="2" ry="1.2"/><ellipse cx="23.1" cy="15.5" rx="2" ry="1.2"/></g>
+            <path id="hf-hand" d="M13.8 27.8c-4.5.9-10-1.8-11.4-5.2-.8-1.9.3-2.8 1.7-1.6l1.6 1.4-2.3-4.2c-.8-1.6.7-2.4 1.7-1.1l2.6 3.4-1.5-4c-.6-1.7 1-2.2 1.8-.6l2.4 4.4-.2-2c-.2-1.6 1.5-1.8 2-.2l1.5 3.7c1.3 3.2 2.1 4.9.1 6z" fill="#ffdb76" stroke="#e7ab4c" stroke-width=".8" stroke-linejoin="round"/>
+            <use href="#hf-hand" transform="translate(32 0) scale(-1 1)"/>
+  </svg>
+  <text x="32" y="20.5" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6d4b22">Weights</text>
+</svg>
