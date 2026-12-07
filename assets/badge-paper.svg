@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="85" height="32" viewBox="0 0 85 32">
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="32" viewBox="0 0 99 32">
   <title>Paper</title>
-  <rect x=".5" y=".5" width="84" height="31" rx="15.5" fill="#f9eff3" stroke="#d9bac7"/>
+  <rect x=".5" y=".5" width="98" height="31" rx="15.5" fill="#f9eff3" stroke="#d9bac7"/>
   <g fill="none" stroke="#934968" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
     <path d="M12 9h7l4 4v10H12z M19 9v4h4 M15 16h5 M15 19h4"/>
   </g>
   <text x="31" y="20.5" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#743750">Paper</text>
+  <path d="M76 19.5l7-7m-6.5 0h6.5V19" fill="none" stroke="#934968" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

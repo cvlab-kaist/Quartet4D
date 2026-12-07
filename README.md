@@ -24,8 +24,8 @@
 </p>
 
 <p align="center">
-  <a href="https://cvlab-kaist.github.io/Quartet4D/"><img src="assets/badge-project-page.svg" height="32" alt="Project Page"></a>&nbsp
-  <a href="https://arxiv.org/pdf/2612.04349"><img src="assets/badge-paper.svg" height="32" alt="Paper">&nbsp
+  <a href="https://cvlab-kaist.github.io/Quartet4D/"><img src="assets/badge-project-page.svg" height="32" alt="Project Page"></a>&nbsp;
+  <a href="https://arxiv.org/pdf/2612.04349"><img src="assets/badge-paper.svg" height="32" alt="Paper"></a>&nbsp;
   <img src="assets/badge-weights.svg" height="32" alt="Weights">
 </p>
 
