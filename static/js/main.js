@@ -945,6 +945,34 @@ function initFlip() {
   })();
 }
 
+function initBib() {
+  const button = $('#copy-bib');
+  const label = $('span', button);
+  const citation = $('#bibtex');
+  let resetLabel;
+  button.addEventListener('click', async () => {
+    clearTimeout(resetLabel);
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copied = document.execCommand('copy');
+      if (copied) selection.removeAllRanges();
+    }
+    button.toggleAttribute('data-copied', copied);
+    label.textContent = copied ? 'Copied' : 'Selected for copying';
+    resetLabel = setTimeout(() => {
+      button.removeAttribute('data-copied');
+      label.textContent = 'Copy';
+    }, 2000);
+  });
+}
+
 /* ---------------- boot ---------------- */
 const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[' + name + ']', e); } };
 safe('hero', initHero);
@@ -955,4 +983,5 @@ safe('val', initVal);
 safe('analysis', initAnalysis);
 safe('qual', initQual);
 safe('flip', initFlip);
+safe('bib', initBib);
 })();

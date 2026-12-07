@@ -577,10 +577,19 @@ table.res .muted { color: var(--faint); }
   font-size: 13.5px; line-height: 1.7; overflow-x: auto;
 }
 .bib button {
-  position: absolute; top: 12px; right: 12px; font: inherit; font-size: 12.5px; font-weight: 600; color: #dcd6f5;
-  background: #2a2547; border: 1px solid #3a3460; border-radius: 8px; padding: 5px 11px; cursor: pointer;
+  position: absolute; top: 10px; right: 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 88px;
+  font: inherit; font-size: 12.5px; font-weight: 600; color: #dcd6f5;
+  background: #2a2547; border: 1px solid #3a3460; border-radius: 8px; padding: 4px 11px; cursor: pointer;
 }
 .bib button:hover { background: #352f58; }
+.bib button svg { width: 15px; height: 15px; flex: none; }
+.bib button .bib-check-icon, .bib button[data-copied] .bib-copy-icon { display: none; }
+.bib button[data-copied] .bib-check-icon { display: block; }
+@media (max-width: 420px) {
+  .bib button { min-width: 0; }
+  .bib button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 footer { padding: 36px 0 48px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--faint); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
